@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- The demos, one state at a time. make_demo.mjs opens this with ?demo, ?merge, ?split or ?sweep, calls show(i) for each
+     state and takes a picture. The app windows are pictures of the real apps; what they make is drawn on the right. -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(/public/font/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111827;font:400 15px/1.45 "Segoe UI",sans-serif;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.say{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;height:66px;font:400 20px/1.25 Inter,sans-serif;color:#566074}
+.say img{width:34px}
+.say b{font-weight:600;color:#111827}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:30px;padding:2px 8px 12px}
+.app{position:relative;flex:none;border-radius:8px;box-shadow:0 0 0 1px #c8cfdb,0 6px 14px rgb(17 24 39/.1)}
+.app>img{display:block;width:100%;border-radius:8px}
+.app svg{position:absolute;width:24px;margin:-2px 0 0 -4px;filter:drop-shadow(0 1px 1px rgb(0 0 0/.35))}
+.out{flex:1;min-width:0}
+mark{background:#dbe7ff;color:inherit;border-radius:3px;padding:0 3px}
+h4{font:600 14px/1.3 Inter,sans-serif;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+h4 span{font-weight:400;color:#566074}
+
+.paper{border:1px solid #c8cfdb;border-radius:6px;padding:18px 20px;min-height:176px}
+.paper p+p{margin-top:9px}
+.mail{border:1px solid #c8cfdb;border-radius:6px;min-height:272px}
+.mail dl{padding:4px 16px}
+.mail dl div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #e3e7ee}
+.mail dt{color:#566074;width:56px}
+.mail .text{padding:10px 16px 12px}
+.mail .text p+p{margin-top:7px}
+.clips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.clips span{border:1px solid #c8cfdb;border-radius:5px;padding:2px 8px;font-size:13px}
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-top:14px;font-size:13px}
+.files div{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px;border:1px solid #e3e7ee;border-radius:5px;white-space:nowrap;overflow:hidden}
+.files .no{border-style:dashed;color:#8a93a5}
+.files svg{flex:none;width:15px}
+
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;line-height:1.2}
+td,th{border:1px solid #d7dde7;padding:4px 7px;text-align:left;font-weight:400;white-space:nowrap;overflow:hidden}
+th{background:#dbe7ff;font-weight:600}
+.gap td{color:#8a93a5;text-align:center;padding:0 0 4px;line-height:.9}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:20px}
+.blocks h4{font-size:13px;margin-bottom:5px}
+.hide{visibility:hidden}
+.tabs{display:flex;margin-top:-1px;font-size:13px}
+.tabs span{border:1px solid #c8cfdb;border-top:0;padding:4px 10px;background:#f6f8fb;margin-right:-1px;color:#566074}
+.tabs .on{background:#dbe7ff;color:#111827}
+.sweep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.sweep div{display:flex;justify-content:space-between;align-items:center;height:47px;padding:0 12px;border:1px solid #d7dde7;border-radius:6px;font-size:13.5px;color:#566074;white-space:nowrap}
+.sweep .now{border-color:#1d4ed8}
+.sweep .hit{background:#dbe7ff;border-color:#a9c3fb;color:#111827}
+.sweep i{font-style:normal}
+
+/* A section already has the tool's name above its demo. */
+.one .say img,.one .say b{display:none}
+.one .say{color:#111827;font-weight:500}
+
+.narrow .say{height:104px;font-size:24px;padding:0 16px;flex-wrap:wrap;align-content:center;gap:4px 10px;text-align:center}
+.narrow.one .say{height:64px}
+.narrow .say img{width:32px}
+.narrow .say span{width:100%}
+.narrow .stage{flex-direction:column;gap:18px;justify-content:flex-start}
+.narrow .out{width:100%;flex:none}
+.narrow .paper,.narrow .mail{min-height:0}
+.narrow .paper{padding:12px 16px;font-size:17px;line-height:1.35}
+.narrow .paper p+p{margin-top:5px}
+.narrow .mail .text,.narrow .files.small{display:none}
+.narrow .mail{font-size:17px}
+.narrow .mail .clips{padding-top:10px}
+.narrow .clips span{font-size:15px}
+.narrow .whole{display:none}
+.narrow .blocks{margin-top:0;gap:8px 16px}
+.narrow .blocks .skip{display:none}
+.narrow .files{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;gap:5px 6px}
+.narrow .sweep{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.narrow .sweep div{height:38px;padding:0 9px}
+</style>
+<body>
+<div class="say"><img id="icon"><b id="tool"></b><span id="what"></span></div>
+<div class="stage">
+  <div class="app" id="app"><img id="pic" decoding="sync"><svg id="arrow" viewBox="0 0 24 24"><path d="M4 2v17l4.500-4 3 7 3-1.300-3-6.700H18z" fill="#fff" stroke="#111827" stroke-width="1.300" stroke-linejoin="round"/></svg></div>
+  <div class="out" id="out"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id), narrow = innerWidth < 800, which = location.search.slice(1) || "demo";
+document.body.className = (narrow ? "narrow " : "") + (which === "demo" ? "" : "one");
+const SCALE = 1.25; // the pictures were taken at 125 %
+const frames = []; // {ms, tool, what, pic, at: pointer in app pixels, out: html}
+let now = {}, stillAt = 0;
+const add = (ms, change) => { now = { ...now, ...change }; frames.push({ ...now, ms }); };
+const still = () => { stillAt = frames.length - 1; };
+const mark = (t) => `<mark>${t}</mark>`;
+const doc = (colour) => `<svg viewBox="0 0 15 18"><path d="M1 1h8l5 5v11H1z" fill="${colour}"/><path d="M9 1v5h5" fill="#fff" opacity=".6"/></svg>`;
+
+// ---------- MergeTool ----------
+const members = [["John Carter", "3 January 2027", "$45"], ["Maria Lopez", "8 January 2027", "$45"], ["Ahmed Khan", "15 January 2027", "$30"],
+  ["Emma Wilson", "21 January 2027", "$45"], ["Wei Chen", "24 January 2027", "$30"], ["Grace Okafor", "30 January 2027", "$45"]];
+const body = ([name, day, fee]) => `<p>Dear ${mark(name)},</p><p>Your membership renews on ${mark(day)}. The fee for the year is ${mark(fee)}.</p><p>Thank you for being with us.</p>`;
+const blank = ["«Name»", "«Renews on»", "«Fee»"];
+function letters(n) {
+  const list = members.map((m, i) => `<div class="${i < n ? "" : "hide"}">${doc("#d14343")}${narrow ? m[0] : "Renewal - " + m[0]}.pdf</div>`).join("");
+  return `<h4>${n ? "Renewal - " + members[n - 1][0] + ".pdf" : "Renewal letter.docx"}<span>${n ? "" : "Your template"}</span></h4><div class="paper">${body(n ? members[n - 1] : blank)}</div><div class="files">${list}</div>`;
+}
+function mergePdf() {
+  add(1500, { tool: "MergeTool", what: "A Word template and an Excel list", pic: "merge-loaded", at: null, out: letters(0) });
+  add(700, { at: [300, 442] });
+  for (let i = 1; i <= 6; i++) add(i === 1 ? 900 : 520, { what: "One PDF for each person", pic: "merge-pdf" + i, at: null, out: letters(i) });
+  add(1700, { pic: "merge-pdf-done" });
+}
+function email(n) {
+  const m = n ? members[n - 1] : blank, first = m[0].split(" ")[0];
+  const list = members.map((x, i) => `<div class="${i < n ? "" : "hide"}"><svg viewBox="0 0 15 12"><path d="M1 1h13v10H1zM1 1l6.500 6L14 1" fill="none" stroke="#1d4ed8" stroke-width="1.300"/></svg>${x[0]}</div>`).join("");
+  return `<div class="mail"><dl><div><dt>To</dt><dd>${mark(n ? first.toLowerCase() + "@example.com" : "«Email»")}</dd></div><div><dt>Subject</dt><dd>${mark(n ? "Your renewal, " + first : "«Subject»")}</dd></div></dl>
+    <div class="text">${body(m)}</div><div class="clips"><span>${mark(n ? "Statement " + first + ".pdf" : "«Statement»")}</span><span>Club calendar 2027.pdf</span></div></div><div class="files">${list}</div>`;
+}
+function mergeMail() {
+  add(2000, { tool: "MergeTool", what: "Choose which column holds what", pic: "merge-email", at: null, out: email(0) });
+  add(700, { at: [300, 547] });
+  for (let i = 1; i <= 6; i++) { add(i === 1 ? 1200 : 750, { what: "Each person gets their own email", pic: "merge-mail" + i, at: null, out: email(i) }); if (i === 4) still(); }
+  add(2200, { what: "Outlook sends them from its Outbox", pic: "merge-mail-done" });
+}
+
+// ---------- SheetSplit ----------
+const head = "<tr><th>Order</th><th>Date</th><th>Customer</th></tr>";
+const row = (r) => `<tr><td>${48000 + r}</td><td>${r % 28 + 1}/${Math.floor(r / 1001) + 1}/2026</td><td>${members[(r * 5 + (r >> 9)) % 6][0]}</td></tr>`;
+const num = (n) => n.toLocaleString("en-US");
+function blocks(n) {
+  let html = `<div class="whole"><h4>Orders 2026.xlsx<span>12,000 rows</span></h4><table>${head}${row(2)}${row(3)}<tr class="gap"><td colspan="3">…</td></tr></table></div><div class="blocks">`;
+  for (let i = 0; i < 4; i++) {
+    const from = 2 + i * 3000;
+    html += `<div class="${i < n ? "" : "hide"}"><h4>${narrow ? "" : "Orders 2026"}_Block_${i + 1}.xlsx<span>rows ${from}–${from + 2999}</span></h4><table>${head}${row(from)}${narrow ? "" : row(from + 1)}<tr class="gap"><td colspan="3">…</td></tr></table></div>`;
+  }
+  return html + "</div>";
+}
+function splitRows() {
+  add(1300, { tool: "SheetSplit", what: "One sheet with 12,000 rows", pic: "split-rows-files", at: null, out: blocks(0) });
+  add(700, { at: [79, 419] });
+  for (let i = 1; i <= 4; i++) add(i === 1 ? 800 : 650, { what: "Four files, each with the header", pic: "split-rows-run" + i, at: null, out: blocks(i) });
+  add(1900, { pic: "split-rows-done" });
+  still();
+}
+const tabs = ["Orders", "North", "South", "East", "West", "Sheet7", "Lookup"];
+function sheets(n) {
+  const strip = tabs.slice(0, 6).map((t, i) => `<span class="${i + 1 === n ? "on" : ""}">${t}</span>`).join("");
+  let html = `<div class="whole"><h4>Orders 2026.xlsx<span>7 tabs, one of them hidden</span></h4><table>${head}${row(2)}${row(3)}${row(4)}${row(5)}</table><div class="tabs">${strip}</div></div><div class="blocks">`;
+  tabs.forEach((t, i) => {
+    const skip = i > 4;
+    html += `<div class="files ${i < n ? "" : "hide"} ${skip ? "skip" : ""}" style="grid-template-columns:1fr;margin:0;font-size:15px"><div class="${skip ? "no" : ""}" style="height:38px">${skip ? "" : doc("#1f8a4c")}${skip ? t + (i === 5 ? ": empty, skipped" : ": hidden, skipped") : t + ".xlsx"}</div></div>`;
+  });
+  return html + "</div>";
+}
+function splitTabs() {
+  add(1800, { tool: "SheetSplit", what: "The preview lists what it will write", pic: "split-tabs", at: null, out: sheets(0) });
+  add(700, { at: [79, 419] });
+  for (let i = 1; i <= 7; i++) add(i === 1 ? 800 : 600, { what: "Each tab becomes its own file", pic: "split-tabs-run" + i, at: null, out: sheets(i) });
+  add(2400, { what: "Your workbook isn’t changed", pic: "split-tabs-done" });
+  still();
+}
+
+// ---------- CSVSweep ----------
+const months = "January February March April May June July August September October November December".split(" ");
+function sweep(n, hits, done) {
+  return `<h4>${narrow ? "Twelve months of orders" : "Orders"}<span>12 CSV files</span></h4><div class="sweep">` + months.map((m, i) => {
+    const hit = i < n && hits.includes(i + 1);
+    return `<div class="${hit ? "hit" : i === n - 1 && !done ? "now" : ""}">${narrow ? m : "Orders " + String(i + 1).padStart(2, "0") + " " + m}<i>${i < n && !narrow ? (hit ? "1 row" : "–") : ""}</i></div>`;
+  }).join("") + "</div>";
+}
+const harbour = [1, 3, 4, 6, 8, 9, 10, 12], carter = [4, 8, 12];
+function sweepFind() {
+  add(900, { tool: "CSVSweep", what: "Twelve CSV files, one search", pic: "sweep-loaded", at: null, out: sweep(0, [], true) });
+  for (let i = 1; i <= 7; i++) add(i === 7 ? 350 : 90, { pic: "sweep-a-type" + i });
+  add(500, { at: [435, 161] });
+  for (let i = 1; i <= 12; i++) add(75, { at: null, out: sweep(i, harbour) });
+  add(2400, { what: "Every matching row, from every file", pic: "sweep-a-found", out: sweep(12, harbour, true) });
+}
+function sweepFuzzy() {
+  add(1500, { tool: "CSVSweep", what: "Pick the rows worth keeping", pic: "sweep-a-found", at: null, out: sweep(12, harbour, true) });
+  [249, 315, 357].forEach((y, i) => { add(250, { at: [100, y] }); add(350, { pic: "sweep-pick" + (i + 1) }); });
+  add(600, { what: "Add them to your list", at: [71, 622] });
+  add(1100, { pic: "sweep-added" });
+  for (let i = 1; i <= 5; i++) add(i === 5 ? 400 : 110, { what: "A typo finds nothing…", pic: "sweep-b-type" + i, at: null, out: sweep(0, [], true) });
+  add(400, { at: [435, 161] });
+  add(1100, { pic: "sweep-b-found", at: null, out: sweep(12, [], true) });
+  add(450, { what: "…unless you tick Fuzzy Search", at: [626, 158] });
+  add(450, { pic: "sweep-fuzzy" });
+  add(400, { at: [435, 161] });
+  add(1800, { pic: "sweep-b-found2", at: null, out: sweep(12, carter, true) });
+  still();
+  add(500, { what: "Keep those too", pic: "sweep-b-pick", at: [71, 622] });
+  add(800, { pic: "sweep-b-added" });
+  add(500, { what: "Your list, from both searches", at: [189, 622] });
+  add(2400, { pic: "sweep-list", at: null });
+}
+
+({ demo() { mergePdf(); splitRows(); sweepFind(); }, merge: mergeMail, split: splitTabs, sweep: sweepFuzzy })[which]();
+
+function show(i) {
+  const f = frames[i], pic = $("pic"), icon = $("icon");
+  $("tool").textContent = f.tool;
+  $("what").textContent = f.what;
+  $("out").innerHTML = f.out;
+  icon.src = "/public/img/" + f.tool.toLowerCase() + ".webp";
+  pic.src = "img/" + f.pic + ".webp";
+  return Promise.all([pic.decode(), icon.decode()]).then(() => {
+    const w = pic.naturalWidth / SCALE, h = pic.naturalHeight / SCALE;
+    const k = narrow ? Math.min(540 / w, (which === "demo" ? 350 : 385) / h) : Math.min(660 / w, 476 / h);
+    $("app").style.width = Math.round(w * k) + "px";
+    const a = $("arrow");
+    a.style.display = f.at ? "block" : "none";
+    if (f.at) { a.style.left = f.at[0] * k + "px"; a.style.top = f.at[1] * k + "px"; }
+    // Only when it has been drawn: twice, as the first frame can still show the last picture.
+    return new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => ok(f.ms), 60))));
+  });
+}
+</script>

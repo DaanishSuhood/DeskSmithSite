@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskSmith: three office tools for Windows</title>
+<meta name="description" content="Merge Word letters with Excel data, split big workbooks, and search many CSV files at once. Three small tools for Windows.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/font/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/demo.js" defer></script>
+<script src="/download.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32">DeskSmith</a>
+  <nav aria-label="Page">
+    <a href="#mergetool">MergeTool</a>
+    <a href="#sheetsplit">SheetSplit</a>
+    <a href="#csvsweep">CSVSweep</a>
+    <a class="get" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="say">
+    <h1><span>Merge the letters.</span> <span>Split the workbook.</span> <span>Search the CSVs.</span></h1>
+    <p>DeskSmith is three small Windows tools for office jobs that take too long by hand. Each does one job, and you can get just the one you need.</p>
+    <p class="buttons">
+      <a class="key white" href="#mergetool"><img src="/img/mergetool.webp" alt="" width="26" height="26">MergeTool</a>
+      <a class="key white" href="#sheetsplit"><img src="/img/sheetsplit.webp" alt="" width="26" height="26">SheetSplit</a>
+      <a class="key white" href="#csvsweep"><img src="/img/csvsweep.webp" alt="" width="26" height="26">CSVSweep</a>
+    </p>
+  </div>
+  <figure class="demo" data-name="first">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="/img/demo-narrow-still.webp" width="700" height="875">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/demo-still.webp">
+      <source media="(max-width: 640px)" srcset="/img/demo-narrow.webp" width="700" height="875">
+      <img src="/img/demo.webp" width="1400" height="700" alt="Three short scenes. MergeTool turns a Word template and an Excel list into six PDFs, one for each person. SheetSplit cuts a sheet of 12,000 rows into four files that each keep the header. CSVSweep searches twelve CSV files for “Harbour” and shows the eight matching rows.">
+    </picture>
+    <button type="button" hidden>Pause</button>
+  </figure>
+</section>
+
+<section class="band tool" id="mergetool">
+  <div class="head">
+    <div>
+      <p class="name"><img src="/img/mergetool.webp" alt="" width="40" height="40">MergeTool</p>
+      <h2>Write it once, address it to everyone</h2>
+      <p class="lead">Write the letter in Word and keep the names in Excel. MergeTool fills in a copy for each row and emails it, saves it as a PDF or prints it.</p>
+    </div>
+    <div class="side">
+      <a class="key" data-repo="MergeTool" data-get="setup" href="https://github.com/DaanishSuhood/MergeTool/releases/latest">Download MergeTool</a>
+      <p>Needs Word. To send emails, it also needs the classic Outlook desktop app.</p>
+    </div>
+  </div>
+  <figure class="demo" data-name="MergeTool">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="/img/merge-narrow-still.webp" width="700" height="875">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/merge-still.webp">
+      <source media="(max-width: 640px)" srcset="/img/merge-narrow.webp" width="700" height="875">
+      <img src="/img/merge.webp" width="1400" height="700" alt="MergeTool set to Email Merge, with the columns for the address, subject and attachment chosen. It sends six emails, each with that person’s name, renewal date, fee and statement." loading="lazy">
+    </picture>
+    <button type="button" hidden>Pause</button>
+    <figcaption>The app windows in these demos are the real apps with made-up data. The results next to them are drawn.</figcaption>
+  </figure>
+  <div class="three">
+    <article>
+      <h3>Emails</h3>
+      <p>Each person gets their own subject, copies and attachments. They go out through your Outlook account, 15 seconds apart unless you change it, so they’re less likely to be blocked as spam.</p>
+    </article>
+    <article>
+      <h3>PDFs</h3>
+      <p>You get one PDF for each row, named after any column you choose. If two would have the same name, the second gets a number.</p>
+    </article>
+    <article>
+      <h3>Printed letters</h3>
+      <p>Choose the printer, the number of copies and whether to collate them. It shows how many letters that makes and asks before printing.</p>
+    </article>
+  </div>
+  <p class="limits"><b>Start Merge sends emails straight away.</b> There’s no draft step, so try it first with a list that has only your own address in it.</p>
+</section>
+
+<section class="band tool" id="sheetsplit">
+  <div class="head">
+    <div>
+      <p class="name"><img src="/img/sheetsplit.webp" alt="" width="40" height="40">SheetSplit</p>
+      <h2>One big workbook, several small ones</h2>
+      <p class="lead">Give every tab its own file, or cut a long sheet into blocks of rows. The original is opened read-only and never changed.</p>
+    </div>
+    <div class="side">
+      <a class="key" data-repo="SheetSplit" data-get="setup" href="https://github.com/DaanishSuhood/SheetSplit/releases/latest">Download SheetSplit</a>
+      <p>Needs Excel.</p>
+    </div>
+  </div>
+  <figure class="demo" data-name="SheetSplit">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="/img/split-narrow-still.webp" width="700" height="875">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/split-still.webp">
+      <source media="(max-width: 640px)" srcset="/img/split-narrow.webp" width="700" height="875">
+      <img src="/img/split.webp" width="1400" height="700" alt="SheetSplit lists the five files it will write from a workbook with seven tabs, then writes them. An empty tab and a hidden tab are skipped." loading="lazy">
+    </picture>
+    <button type="button" hidden>Pause</button>
+  </figure>
+  <div class="three">
+    <article>
+      <h3>By tab</h3>
+      <p>Each file is named after its tab. Empty and hidden tabs are skipped unless you choose to include them.</p>
+    </article>
+    <article>
+      <h3>By rows</h3>
+      <p>Say how many blocks you want, or how many rows go in each. Every block gets the header at the top, as its own file or as a tab in one new workbook.</p>
+    </article>
+    <article>
+      <h3>Totals stay right</h3>
+      <p>Formulas are saved as the values they showed, so nothing breaks when a sheet leaves its workbook. You can keep the formulas instead.</p>
+    </article>
+  </div>
+  <p class="limits">It splits by position, not by what’s in a column, so it can’t make one file per customer. Files are saved as .xlsx, without macros. If a workbook needs a password to open, remove that first.</p>
+</section>
+
+<section class="band tool" id="csvsweep">
+  <div class="head">
+    <div>
+      <p class="name"><img src="/img/csvsweep.webp" alt="" width="40" height="40">CSVSweep</p>
+      <h2>One search through every CSV file</h2>
+      <p class="lead">Choose a folder and type what you’re looking for. Every matching row appears in one table, next to the name of the file it came from.</p>
+    </div>
+    <div class="side">
+      <a class="key" data-repo="CSVSweep" data-get="setup" href="https://github.com/DaanishSuhood/CSVSweep/releases/latest">Download CSVSweep</a>
+      <p>Needs nothing else, not even Excel.</p>
+    </div>
+  </div>
+  <figure class="demo" data-name="CSVSweep">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="/img/sweep-narrow-still.webp" width="700" height="875">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/img/sweep-still.webp">
+      <source media="(max-width: 640px)" srcset="/img/sweep-narrow.webp" width="700" height="875">
+      <img src="/img/sweep.webp" width="1400" height="700" alt="In CSVSweep, three rows found by searching for Harbour are added to a list. A search for Cartr finds nothing until Fuzzy Search is ticked. Then it finds John Carter in three files, and two of those rows join the list." loading="lazy">
+    </picture>
+    <button type="button" hidden>Pause</button>
+  </figure>
+  <div class="three">
+    <article>
+      <h3>Typos are fine</h3>
+      <p>Fuzzy Search finds near misses too, such as Carter when you typed Cartr. It’s slower, so try a plain search first.</p>
+    </article>
+    <article>
+      <h3>Keep what you find</h3>
+      <p>Add rows to a list as you search. It’s still there the next time you open CSVSweep, and you can export it as a new CSV.</p>
+    </article>
+    <article>
+      <h3>On to Excel</h3>
+      <p>Copy rows and paste them straight into a spreadsheet, or double-click a row to open the file it came from.</p>
+    </article>
+  </div>
+  <p class="limits">It reads files that are separated by commas and saved as UTF-8. Columns are numbered instead of named, because the first row is treated like any other.</p>
+</section>
+
+<section class="band" id="download">
+  <h2>Get the one you need</h2>
+  <p class="lead">For Windows 10 and 11, 64-bit. The installers are for your account only, so they don’t need admin rights.</p>
+  <ul class="gets">
+    <li>
+      <img src="/img/mergetool.webp" alt="" width="48" height="48">
+      <div><h3>MergeTool</h3><p>Letters, emails and PDFs from a list</p></div>
+      <p><b>Needs</b> Word, and classic Outlook for emails</p>
+      <p class="both"><a class="key" data-repo="MergeTool" data-get="setup" href="https://github.com/DaanishSuhood/MergeTool/releases/latest" aria-label="Download the MergeTool installer">Installer</a><a class="key white" data-repo="MergeTool" data-get="portable" href="https://github.com/DaanishSuhood/MergeTool/releases/latest" aria-label="Download portable MergeTool">Portable</a><span class="version" data-repo="MergeTool"></span></p>
+    </li>
+    <li>
+      <img src="/img/sheetsplit.webp" alt="" width="48" height="48">
+      <div><h3>SheetSplit</h3><p>Separate files from one workbook</p></div>
+      <p><b>Needs</b> Excel</p>
+      <p class="both"><a class="key" data-repo="SheetSplit" data-get="setup" href="https://github.com/DaanishSuhood/SheetSplit/releases/latest" aria-label="Download the SheetSplit installer">Installer</a><a class="key white" data-repo="SheetSplit" data-get="portable" href="https://github.com/DaanishSuhood/SheetSplit/releases/latest" aria-label="Download portable SheetSplit">Portable</a><span class="version" data-repo="SheetSplit"></span></p>
+    </li>
+    <li>
+      <img src="/img/csvsweep.webp" alt="" width="48" height="48">
+      <div><h3>CSVSweep</h3><p>One search across many CSV files</p></div>
+      <p><b>Needs</b> nothing else</p>
+      <p class="both"><a class="key" data-repo="CSVSweep" data-get="setup" href="https://github.com/DaanishSuhood/CSVSweep/releases/latest" aria-label="Download the CSVSweep installer">Installer</a><a class="key white" data-repo="CSVSweep" data-get="portable" href="https://github.com/DaanishSuhood/CSVSweep/releases/latest" aria-label="Download portable CSVSweep">Portable</a><span class="version" data-repo="CSVSweep"></span></p>
+    </li>
+  </ul>
+  <div class="ask">
+    <details>
+      <summary>Windows says it protected my PC. Is that normal?</summary>
+      <p>Yes. The tools aren’t code-signed, so Windows may warn about a program it doesn’t know. If you downloaded it from here, choose <b>More info</b>, then <b>Run anyway</b>. To check the file first, compare it with <code>SHA256SUMS.txt</code> on that tool’s release page.</p>
+    </details>
+    <details>
+      <summary>Installer or portable?</summary>
+      <p>The installer adds shortcuts and can be removed in Windows settings. The portable app is one file that runs without installing. Keep it in a folder of its own, because MergeTool saves its settings beside it and CSVSweep saves your list there.</p>
+    </details>
+    <details>
+      <summary>How do I make a template for MergeTool?</summary>
+      <p>In Word, use <b>Mailings &gt; Insert Merge Field</b> wherever a name or date should go. Typed «brackets» won’t work. Put your data on the workbook’s first sheet, with the column names in the first row. If you don’t have a list yet, MergeTool can make an empty one for you in Excel.</p>
+    </details>
+    <details>
+      <summary>Do my files leave my PC?</summary>
+      <p>Only as the emails you send with MergeTool, which go through your own Outlook. On their own, the tools only connect to GitHub, to look for updates and download them.</p>
+    </details>
+    <details>
+      <summary>What if something goes wrong halfway?</summary>
+      <p>One bad row or tab doesn’t stop the rest. MergeTool and SheetSplit tell you at the end what failed. You can also stop an email, PDF or split job partway.</p>
+    </details>
+    <details>
+      <summary>How do they update?</summary>
+      <p>Each tool looks for a new version when it starts, and asks before installing one. Every download is checked against the release’s checksums first.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band more" aria-labelledby="more">
+  <h2 id="more">Also for Windows</h2>
+  <p><a href="https://ultrakeys.netlify.app">UltraKeys</a> turns short keys into full text, fixes typos as you type, and replays the jobs you repeat.</p>
+</section>
+
+</main>
+
+<footer>
+  <span>DeskSmith tools are built with AutoHotkey v2</span>
+  <a href="https://github.com/DaanishSuhood/MergeTool">MergeTool source</a>
+  <a href="https://github.com/DaanishSuhood/SheetSplit">SheetSplit source</a>
+  <a href="https://github.com/DaanishSuhood/CSVSweep">CSVSweep source</a>
+</footer>
+</body>
+</html>
