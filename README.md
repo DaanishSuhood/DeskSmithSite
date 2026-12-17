@@ -1,8 +1,8 @@
 # DeskSmithSite
 
 The website for three Windows office tools: [MergeTool](https://github.com/DaanishSuhood/MergeTool),
-[SheetSplit](https://github.com/DaanishSuhood/SheetSplit) and [CSVSweep](https://github.com/DaanishSuhood/CSVSweep). One static page. No
-build step, no frameworks, no analytics.
+[SheetSplit](https://github.com/DaanishSuhood/SheetSplit) and [CSVSweep](https://github.com/DaanishSuhood/CSVSweep), at <https://desksmith.netlify.app>.
+One static page. No build step, no frameworks, no analytics.
 
 *Last updated: 17 December 2026*
 
@@ -27,7 +27,7 @@ A new release needs no edit here. Change the text when a feature changes, and ke
 
 ## Hosting
 
-For Netlify, which publishes `public/` with the headers in `netlify.toml`. There are no build settings.
+Netlify publishes `public/` with the headers in `netlify.toml` on every push to `main`. There are no build settings.
 
 ## Licence
 

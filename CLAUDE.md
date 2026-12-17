@@ -34,9 +34,16 @@ The merge, split and search loops are the apps' own; CSVSweep really searches th
 beside them are drawn, so don't call it a recording. If the drawn part shows something an app made, use the name the app gives it.
 Each scene is made wide, narrow (phones) and as a still for reduced motion. `.demo` on the page always has a Pause button.
 
-## Once the address is known
+## Link preview
 
-Add the canonical link, the `og:` tags and `public/og.png` (see UltraKeysSite's `tools/og.html` and CLAUDE.md for how it is drawn).
+`public/og.png` (1200 × 630) is `tools/og.html` drawn by headless Edge. To remake it, run in PowerShell from the repo:
+`& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --user-data-dir="$env:TEMP\og" --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=1 --screenshot="$PWD\public\og.png" "file:///$PWD/tools/og.html"`.
+
+## Hosting
+
+Live at https://desksmith.netlify.app; Netlify deploys every push to `main`. It adds a comment and its badge script to the page by
+itself, so the live HTML differs from the repo by those lines. UltraKeysSite links to `#mergetool`, `#sheetsplit` and `#csvsweep`,
+so keep those ids.
 
 ## Checking
 
